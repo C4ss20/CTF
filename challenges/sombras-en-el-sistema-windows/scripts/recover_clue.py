@@ -36,9 +36,12 @@ def main() -> None:
         raise ValueError("Unexpected decoded wrapper")
     clue = match.group(1)
     digest = hashlib.md5(clue.encode("utf-8")).hexdigest()
-    assert message == EXPECTED_MESSAGE
-    assert clue == EXPECTED_CLUE
-    assert digest == EXPECTED_MD5
+    if message != EXPECTED_MESSAGE:
+        raise AssertionError()
+    if clue != EXPECTED_CLUE:
+        raise AssertionError()
+    if digest != EXPECTED_MD5:
+        raise AssertionError()
     print(f"Decoded message: {message}")
     print(f"Identifier: {clue}")
     print(f"MD5: {digest}")
